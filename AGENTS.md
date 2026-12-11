@@ -26,15 +26,20 @@ Run lint and typecheck before declaring any task done.
 ## Navigation & Routing
 
 - This project uses **React Navigation** (not Expo Router) — this is a deliberate project decision.
-- Navigators live in `src/navigation/`. Screens live inside their feature folder (`src/features/<feature>/`).
-- `src/app/` holds app-level setup (root component, providers), not file-based routes.
+- Navigators and the typed param lists (`types.ts`) live in `src/navigation/`. Screens live in `src/screens/<area>/`.
+- `src/App.tsx` is the root component (providers). There are no file-based routes.
+- Details screens receive only `{ id }` as a route param and fetch their own data.
 - Docs: https://reactnavigation.org/docs/getting-started
 
 ## Project rules
 
-- State: Redux Toolkit + RTK Query (`src/store/`, `src/services/`).
-- Auth tokens go in `expo-secure-store` only — never AsyncStorage.
-- Never commit `.env` files or secrets.
+- The folder layout follows Section 9 of the project development document: `src/features/<feature>/` holds API, slices, schemas and types; `src/services/` holds HTTP clients, storage and the network monitor; `src/components/` holds shared UI.
+- State: Redux Toolkit + RTK Query (`src/store/`, `src/features/`).
+- Auth tokens go in `expo-secure-store` only — never AsyncStorage, Redux or logs. Only `src/services/storage/tokenStorage.ts` touches them.
+- Icons: Feather from `@expo/vector-icons/Feather` only.
+- Colours, spacing and type sizes come from `src/theme/` via `useAppTheme()`; touch targets are at least 48 dp.
+- Environment values use `EXPO_PUBLIC_` variables in `.env` (read as `process.env.EXPO_PUBLIC_X`). Never commit `.env` files or secrets; only `.env.example`.
+- Before committing: `npm run lint`, `npm run typecheck` and `npm test` must all pass.
 
 ## Building with EAS
 
