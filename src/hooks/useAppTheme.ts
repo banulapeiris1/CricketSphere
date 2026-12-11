@@ -1,7 +1,9 @@
-import { lightColors, radius, spacing, touch, typography } from '../theme';
+import { useAppSelector } from '../store/hooks';
+import { darkColors, lightColors, radius, spacing, touch, typography } from '../theme';
 
-// Light theme only for now. The remembered dark-mode toggle (bonus, Section 18)
-// will read settings.themeMode here and switch to darkColors.
+// Every screen and component reads colours from here, so changing
+// settings.themeMode re-renders the whole app in the new theme at once.
 export function useAppTheme() {
-  return { dark: false, colors: lightColors, spacing, radius, touch, typography };
+  const dark = useAppSelector((s) => s.settings.themeMode === 'dark');
+  return { dark, colors: dark ? darkColors : lightColors, spacing, radius, touch, typography };
 }

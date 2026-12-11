@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { restoreSession } from '../features/auth/session';
 import { loadFavourites } from '../features/favourites/favouritesListener';
+import { loadSettings } from '../features/settings/settingsListener';
 import { useAppDispatch } from '../store/hooks';
 import { palette, spacing, typography } from '../theme';
 
@@ -10,9 +11,12 @@ export function SplashScreen() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    // Favourites first (a fast local read), then the session: setting
-    // auth.status makes RootNavigator leave this screen.
-    void loadFavourites(dispatch).then(() => restoreSession(dispatch));
+    // Theme and favourites first (fast local reads), so the first real screen
+    // already has the right colours; then the session: setting auth.status
+    // makes RootNavigator leave this screen.
+    void Promise.all([loadSettings(dispatch), loadFavourites(dispatch)]).then(() =>
+      restoreSession(dispatch),
+    );
   }, [dispatch]);
 
   return (

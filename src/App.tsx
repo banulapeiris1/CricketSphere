@@ -1,4 +1,3 @@
-import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
@@ -14,7 +13,6 @@ export default function App() {
     <Provider store={store}>
       <SafeAreaProvider>
         <RootNavigator />
-        <StatusBar style="auto" />
       </SafeAreaProvider>
     </Provider>
   );
