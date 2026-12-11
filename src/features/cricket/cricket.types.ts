@@ -1,4 +1,5 @@
 import type { CricketCategory } from '../../types/models';
+import type { CacheMeta } from '../offline/cacheMeta';
 
 // Raw types copy CricketData.org (CricAPI v1) responses exactly, as seen in the
 // Day-1 spike (fixtures in __fixtures__/). App models below are what the UI uses.
@@ -112,6 +113,7 @@ export interface CricketItem {
 export interface ListPage {
   items: CricketItem[];
   totalRows: number;
+  cache?: CacheMeta;
 }
 
 export interface PlayerDetail {
@@ -124,6 +126,7 @@ export interface PlayerDetail {
   born?: string;
   placeOfBirth?: string;
   imageUrl?: string;
+  cache?: CacheMeta;
 }
 
 export interface MatchSummary {
@@ -141,6 +144,7 @@ export interface CompetitionDetail {
   formats: string;
   matchCount: number;
   matches: MatchSummary[];
+  cache?: CacheMeta;
 }
 
 export interface TeamDetail {
@@ -148,4 +152,5 @@ export interface TeamDetail {
   name: string;
   flagUrl?: string;
   competitions: CricketItem[];
+  cache?: CacheMeta;
 }

@@ -3,17 +3,17 @@ import { FlatList, Text, View } from 'react-native';
 import { CricketCard } from '../../components/CricketCard';
 import { DetailHeader } from '../../components/DetailHeader';
 import { InfoRow } from '../../components/InfoRow';
+import { LastUpdated } from '../../components/LastUpdated';
 import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
 import { SectionTitle } from '../../components/SectionTitle';
-import { ErrorState } from '../../components/StateMessage';
+import { UnavailableState } from '../../components/UnavailableState';
 import type { CricketItem, TeamDetail } from '../../features/cricket/cricket.types';
 import { useGetTeamByIdQuery } from '../../features/cricket/cricketApi';
 import { teamToItem } from '../../features/cricket/mappers';
 import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
-import { getErrorMessage } from '../../utils/errors';
 
 function Header({ data }: { data: TeamDetail }) {
   const { colors, typography } = useAppTheme();
@@ -21,6 +21,7 @@ function Header({ data }: { data: TeamDetail }) {
     <View>
       <DetailHeader icon="flag" title={data.name} imageUrl={data.flagUrl} />
       <InfoRow label="Country code" value={data.id.toUpperCase()} />
+      <LastUpdated cache={data.cache} />
       <SectionTitle>{`Competitions featuring ${data.name}`}</SectionTitle>
       {data.competitions.length === 0 ? (
         <Text style={[typography.body, { color: colors.textMuted }]}>
@@ -46,7 +47,11 @@ export function TeamDetailsScreen({ route, navigation }: DetailsScreenProps<'Tea
       {isLoading ? (
         <LoadingSkeleton rows={4} />
       ) : !data ? (
-        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+        <UnavailableState
+          error={error}
+          onRetry={() => void refetch()}
+          offlineMessage="Not available offline yet. Open it once while online to save it."
+        />
       ) : (
         <FlatList
           data={data.competitions}

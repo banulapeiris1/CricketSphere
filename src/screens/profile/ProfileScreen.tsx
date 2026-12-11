@@ -3,6 +3,7 @@ import { Alert, StyleSheet, Text, View } from 'react-native';
 import { AppButton } from '../../components/AppButton';
 import { Avatar } from '../../components/Avatar';
 import { ScreenContainer } from '../../components/ScreenContainer';
+import { ThemeToggle } from '../../components/ThemeToggle';
 import { endSession } from '../../features/auth/session';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -41,6 +42,12 @@ export function ProfileScreen() {
             <Text style={[typography.body, { color: colors.textMuted }]}>{user.email}</Text>
           </>
         ) : null}
+      </View>
+      <View style={{ marginTop: spacing.lg }}>
+        <Text style={[typography.title, { color: colors.text, marginBottom: spacing.sm }]}>
+          Appearance
+        </Text>
+        <ThemeToggle />
       </View>
       <View style={{ marginTop: spacing.lg }}>
         <AppButton title="Log out" variant="danger" onPress={confirmLogout} loading={loggingOut} />
