@@ -1,24 +1,37 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 import { useAppTheme } from '../hooks/useAppTheme';
 
 type Props = {
   title: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'danger';
+  loading?: boolean;
+  disabled?: boolean;
   accessibilityHint?: string;
 };
 
-export function AppButton({ title, onPress, variant = 'primary', accessibilityHint }: Props) {
+export function AppButton({
+  title,
+  onPress,
+  variant = 'primary',
+  loading = false,
+  disabled = false,
+  accessibilityHint,
+}: Props) {
   const { colors, radius, spacing, touch, typography } = useAppTheme();
   const background =
     variant === 'primary' ? colors.primary : variant === 'danger' ? colors.error : colors.surface;
   const foreground = variant === 'secondary' ? colors.text : colors.onPrimary;
+  const inactive = disabled || loading;
 
   return (
     <Pressable
       onPress={onPress}
+      disabled={inactive}
       accessibilityRole="button"
+      accessibilityLabel={title}
       accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled: inactive, busy: loading }}
       style={({ pressed }) => [
         styles.base,
         {
@@ -26,11 +39,15 @@ export function AppButton({ title, onPress, variant = 'primary', accessibilityHi
           borderRadius: radius.md,
           minHeight: touch.min,
           paddingHorizontal: spacing.md,
-          opacity: pressed ? 0.85 : 1,
+          opacity: inactive ? 0.6 : pressed ? 0.85 : 1,
         },
       ]}
     >
-      <Text style={[typography.title, { color: foreground }]}>{title}</Text>
+      {loading ? (
+        <ActivityIndicator color={foreground} />
+      ) : (
+        <Text style={[typography.title, { color: foreground }]}>{title}</Text>
+      )}
     </Pressable>
   );
 }

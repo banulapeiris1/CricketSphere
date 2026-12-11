@@ -1,18 +1,16 @@
 import Feather from '@expo/vector-icons/Feather';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { clearSession } from '../features/auth/authSlice';
-import { palette, spacing, typography } from '../theme';
+import { restoreSession } from '../features/auth/session';
 import { useAppDispatch } from '../store/hooks';
+import { palette, spacing, typography } from '../theme';
 
 export function SplashScreen() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    // Placeholder bootstrap. The auth stage replaces this with useBootstrap():
-    // read tokens from SecureStore, load favourites and the cached user, then
-    // dispatch setSession or clearSession.
-    dispatch(clearSession());
+    // Sets auth.status, which makes RootNavigator leave this screen.
+    void restoreSession(dispatch);
   }, [dispatch]);
 
   return (
