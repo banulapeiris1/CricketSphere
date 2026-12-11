@@ -18,6 +18,8 @@ function loadClient(key: string) {
   process.env.EXPO_PUBLIC_CRICKET_API_KEY = key;
   let mod: typeof import('../cricketClient') | undefined;
   jest.isolateModules(() => {
+    // isolateModules needs require() to re-read the env var per test.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     mod = require('../cricketClient');
   });
   return mod!.cricketBaseQuery;
