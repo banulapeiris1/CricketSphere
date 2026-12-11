@@ -1,15 +1,58 @@
-import { Text } from 'react-native';
+import { useCallback } from 'react';
+import { FlatList, Text, View } from 'react-native';
+import { CricketCard } from '../../components/CricketCard';
+import { DetailHeader } from '../../components/DetailHeader';
+import { InfoRow } from '../../components/InfoRow';
+import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
+import { SectionTitle } from '../../components/SectionTitle';
+import { ErrorState } from '../../components/StateMessage';
+import type { CricketItem, TeamDetail } from '../../features/cricket/cricket.types';
+import { useGetTeamByIdQuery } from '../../features/cricket/cricketApi';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
+import { getErrorMessage } from '../../utils/errors';
 
-// Skeleton only. The details stage fetches the item by route.params.id
-// through RTK Query.
-export function TeamDetailsScreen({ route }: DetailsScreenProps<'TeamDetails'>) {
+function Header({ data }: { data: TeamDetail }) {
   const { colors, typography } = useAppTheme();
   return (
+    <View>
+      <DetailHeader icon="flag" title={data.name} imageUrl={data.flagUrl} />
+      <InfoRow label="Country code" value={data.id.toUpperCase()} />
+      <SectionTitle>{`Competitions featuring ${data.name}`}</SectionTitle>
+      {data.competitions.length === 0 ? (
+        <Text style={[typography.body, { color: colors.textMuted }]}>
+          No competitions listed for this team.
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+export function TeamDetailsScreen({ route, navigation }: DetailsScreenProps<'TeamDetails'>) {
+  const { data, error, isLoading, refetch } = useGetTeamByIdQuery(route.params.id);
+  const { spacing } = useAppTheme();
+
+  const openCompetition = useCallback(
+    (item: CricketItem) => navigation.push('CompetitionDetails', { id: item.id }),
+    [navigation],
+  );
+
+  return (
     <ScreenContainer>
-      <Text style={[typography.body, { color: colors.text }]}>Team id: {route.params.id}</Text>
+      {isLoading ? (
+        <LoadingSkeleton rows={4} />
+      ) : !data ? (
+        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+      ) : (
+        <FlatList
+          data={data.competitions}
+          keyExtractor={(c) => c.id}
+          renderItem={({ item }) => <CricketCard item={item} onPress={openCompetition} />}
+          ListHeaderComponent={<Header data={data} />}
+          contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.lg }}
+        />
+      )}
     </ScreenContainer>
   );
 }
