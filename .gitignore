@@ -30,8 +30,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# env files (secrets) — never commit; .env.example is a safe template
+.env
+.env*
+!.env.example
 
 # typescript
 *.tsbuildinfo

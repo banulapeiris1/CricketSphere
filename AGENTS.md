@@ -25,9 +25,16 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- This project uses **React Navigation** (not Expo Router) — this is a deliberate project decision.
+- Navigators live in `src/navigation/`. Screens live inside their feature folder (`src/features/<feature>/`).
+- `src/app/` holds app-level setup (root component, providers), not file-based routes.
+- Docs: https://reactnavigation.org/docs/getting-started
+
+## Project rules
+
+- State: Redux Toolkit + RTK Query (`src/store/`, `src/services/`).
+- Auth tokens go in `expo-secure-store` only — never AsyncStorage.
+- Never commit `.env` files or secrets.
 
 ## Building with EAS
 
