@@ -20,8 +20,13 @@ export function AppButton({
 }: Props) {
   const { colors, radius, spacing, touch, typography } = useAppTheme();
   const background =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.error : colors.surface;
-  const foreground = variant === 'secondary' ? colors.text : colors.onPrimary;
+    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.surface;
+  const foreground =
+    variant === 'secondary'
+      ? colors.text
+      : variant === 'danger'
+        ? colors.onDanger
+        : colors.onPrimary;
   const inactive = disabled || loading;
 
   return (

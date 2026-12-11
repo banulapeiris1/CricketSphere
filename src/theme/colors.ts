@@ -5,11 +5,13 @@ export const palette = {
   green200: '#BBF7D0',
   navy900: '#0B1F3A',
   navy800: '#13294B',
+  slate600: '#475569',
   slate500: '#64748B',
   slate400: '#94A3B8',
   white: '#FFFFFF',
   gray100: '#F1F5F9',
   red500: '#EF4444',
+  red600: '#DC2626',
   amber500: '#F59E0B',
 } as const;
 
@@ -22,6 +24,8 @@ export interface ThemeColors {
   text: string;
   textMuted: string;
   error: string;
+  danger: string;
+  onDanger: string;
   offline: string;
   onPrimary: string;
 }
@@ -35,8 +39,12 @@ export const lightColors: ThemeColors = {
   background: palette.white,
   surface: palette.gray100,
   text: palette.navy900,
-  textMuted: palette.slate500,
+  // slate500 is only ~4.3:1 on surface cards; slate600 is ~6.9:1.
+  textMuted: palette.slate600,
   error: palette.red500,
+  // Filled destructive buttons: white on red600 is ~4.8:1 (red500 is only ~3.7:1).
+  danger: palette.red600,
+  onDanger: palette.white,
   offline: palette.amber500,
   onPrimary: palette.white,
 };
