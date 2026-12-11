@@ -1,12 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { authApi } from '../features/auth/authApi';
+import { cricketApi } from '../features/cricket/cricketApi';
 import { listenerMiddleware } from './listenerMiddleware';
 import { rootReducer } from './rootReducer';
 
 export const store = configureStore({
   reducer: rootReducer,
   middleware: (getDefault) =>
-    getDefault().prepend(listenerMiddleware.middleware).concat(authApi.middleware),
+    getDefault()
+      .prepend(listenerMiddleware.middleware)
+      .concat(authApi.middleware, cricketApi.middleware),
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

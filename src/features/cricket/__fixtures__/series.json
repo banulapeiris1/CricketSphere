@@ -1,0 +1,72 @@
+{
+  "data": [
+    {
+      "id": "b484bdb4-19f1-4d1e-86f9-10cb404b3a90",
+      "name": "ICC Men's Cricket World Cup 2027",
+      "startDate": "2027-10-02",
+      "endDate": "Nov 21",
+      "odi": 57,
+      "t20": 0,
+      "test": 0,
+      "squads": 0,
+      "matches": 57
+    },
+    {
+      "id": "3d0cffd9-03e6-438b-9734-5e1fa55d07f8",
+      "name": "Bangladesh Women tour of England, 2027",
+      "startDate": "2027-09-08",
+      "endDate": "Sep 24",
+      "odi": 3,
+      "t20": 3,
+      "test": 0,
+      "squads": 0,
+      "matches": 6
+    },
+    {
+      "id": "1f4974d1-25f1-4656-a395-bbf496fe3654",
+      "name": "New Zealand tour of England 2027",
+      "startDate": "2027-09-07",
+      "endDate": "Sep 25",
+      "odi": 5,
+      "t20": 3,
+      "test": 0,
+      "squads": 0,
+      "matches": 8
+    },
+    {
+      "id": "7351297b-83c5-4548-bcb2-45138624e5a8",
+      "name": "Womens Ashes, 2027",
+      "startDate": "2027-06-24",
+      "endDate": "Jul 20",
+      "odi": 2,
+      "t20": 3,
+      "test": 1,
+      "squads": 0,
+      "matches": 7
+    },
+    {
+      "id": "41c8c253-7e87-4a63-b48c-a96381101c24",
+      "name": "ICC World Test Championship Final 2027",
+      "startDate": "2027-06-09",
+      "endDate": "Jun 13",
+      "odi": 0,
+      "t20": 0,
+      "test": 1,
+      "squads": 0,
+      "matches": 1
+    }
+  ],
+  "status": "success",
+  "info": {
+    "hitsToday": 3,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 9,
+    "offsetRows": 0,
+    "totalRows": 1216,
+    "queryTime": 41.1016,
+    "s": 0,
+    "cache": 0
+  }
+}

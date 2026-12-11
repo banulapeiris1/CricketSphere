@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "id": "d954579e-a20d-4e80-b7f9-59afcb6b3c6e",
+      "name": "Constance Worle",
+      "country": "Indonesia"
+    },
+    {
+      "id": "1430041c-e040-400c-9079-8b538cd05697",
+      "name": "Riska Agustina",
+      "country": "Indonesia"
+    },
+    {
+      "id": "681c419e-2e0f-4a53-81f8-ac16308cc680",
+      "name": "Isabella Sirs",
+      "country": "Indonesia"
+    },
+    {
+      "id": "96cd47b0-6b45-4725-aa16-e72184ffe3dc",
+      "name": "Gusti Ayu Agung Maia",
+      "country": "Indonesia"
+    },
+    {
+      "id": "7f7ade52-95db-410a-a377-30ebb71d2edc",
+      "name": "Intan Berlian",
+      "country": "Indonesia"
+    }
+  ],
+  "status": "success",
+  "info": {
+    "hitsToday": 2,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 15,
+    "offsetRows": 0,
+    "totalRows": 20144,
+    "queryTime": 97.3459,
+    "s": 0,
+    "cache": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "id": "zw",
+      "name": "Zimbabwe",
+      "genericFlag": "https://cdorg.b-cdn.net/flags/generic/ZW.svg"
+    },
+    {
+      "id": "zm",
+      "name": "Zambia",
+      "genericFlag": "https://cdorg.b-cdn.net/flags/generic/ZM.svg"
+    },
+    {
+      "id": "za",
+      "name": "South Africa",
+      "genericFlag": "https://cdorg.b-cdn.net/flags/generic/ZA.svg"
+    },
+    {
+      "id": "yt",
+      "name": "Mayotte",
+      "genericFlag": "https://cdorg.b-cdn.net/flags/generic/YT.svg"
+    },
+    {
+      "id": "ye",
+      "name": "Yemen",
+      "genericFlag": "https://cdorg.b-cdn.net/flags/generic/YE.svg"
+    }
+  ],
+  "status": "success",
+  "info": {
+    "hitsToday": 1,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 7,
+    "offsetRows": 0,
+    "totalRows": 249,
+    "queryTime": 20.5665,
+    "s": 0,
+    "cache": 0
+  }
+}

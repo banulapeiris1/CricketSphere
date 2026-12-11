@@ -9,7 +9,7 @@ module.exports = defineConfig([
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', ignoreRestSiblings: true }],
       // Guards against logging tokens or passwords (NFR-06).
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },

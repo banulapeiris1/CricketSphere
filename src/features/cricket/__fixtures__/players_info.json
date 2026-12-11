@@ -1,0 +1,50 @@
+{
+  "data": {
+    "id": "c61d247d-7f77-452c-b495-2813a9cd0ac4",
+    "name": "Virat Kohli",
+    "dateOfBirth": "1988-11-05T00:00:00",
+    "role": "Batsman",
+    "battingStyle": "Right Handed Bat",
+    "bowlingStyle": "Right-arm medium",
+    "placeOfBirth": "Delhi",
+    "country": "India",
+    "playerImg": "https://h.cricapi.com/img/players/c61d247d-7f77-452c-b495-2813a9cd0ac4.jpg",
+    "stats": [
+      {
+        "fn": "batting",
+        "matchtype": "test",
+        "stat": "m",
+        "value": "123"
+      },
+      {
+        "fn": "batting",
+        "matchtype": "test",
+        "stat": "inn",
+        "value": "210"
+      },
+      {
+        "fn": "batting",
+        "matchtype": "test",
+        "stat": "no",
+        "value": "13"
+      },
+      {
+        "fn": "batting",
+        "matchtype": "test",
+        "stat": "runs",
+        "value": "9230"
+      }
+    ]
+  },
+  "status": "success",
+  "info": {
+    "hitsToday": 9,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 10,
+    "queryTime": 28.1437,
+    "s": 0,
+    "cache": 0
+  }
+}

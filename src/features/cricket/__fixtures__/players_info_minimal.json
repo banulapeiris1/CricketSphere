@@ -1,0 +1,19 @@
+{
+  "data": {
+    "id": "d954579e-a20d-4e80-b7f9-59afcb6b3c6e",
+    "name": "Constance Worle",
+    "country": "Indonesia",
+    "playerImg": "https://h.cricapi.com/img/icon512.png"
+  },
+  "status": "success",
+  "info": {
+    "hitsToday": 5,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 2,
+    "queryTime": 16.9489,
+    "s": 0,
+    "cache": 0
+  }
+}

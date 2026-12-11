@@ -1,17 +1,70 @@
-import { Text } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { DetailHeader } from '../../components/DetailHeader';
+import { InfoRow } from '../../components/InfoRow';
+import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
+import { SectionTitle } from '../../components/SectionTitle';
+import { ErrorState } from '../../components/StateMessage';
+import type { CompetitionDetail, MatchSummary } from '../../features/cricket/cricket.types';
+import { useGetCompetitionByIdQuery } from '../../features/cricket/cricketApi';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
+import { getErrorMessage } from '../../utils/errors';
 
-// Skeleton only. The details stage fetches the item by route.params.id
-// through RTK Query.
+function Header({ data }: { data: CompetitionDetail }) {
+  return (
+    <View>
+      <DetailHeader icon="award" title={data.name} subtitle={data.dates} />
+      <InfoRow label="Dates" value={data.dates} />
+      <InfoRow label="Formats" value={data.formats} />
+      <InfoRow label="Matches" value={data.matchCount} />
+      {data.matches.length > 0 ? <SectionTitle>Fixtures and results</SectionTitle> : null}
+    </View>
+  );
+}
+
+function MatchRow({ match }: { match: MatchSummary }) {
+  const { colors, radius, spacing, typography } = useAppTheme();
+  return (
+    <View
+      style={[
+        styles.match,
+        { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.md },
+      ]}
+    >
+      <Text style={[typography.body, styles.bold, { color: colors.text }]}>{match.name}</Text>
+      <Text style={[typography.caption, { color: colors.textMuted }]}>
+        {[match.date, match.venue].filter(Boolean).join(' · ')}
+      </Text>
+      <Text style={[typography.caption, { color: colors.primary }]}>{match.status}</Text>
+    </View>
+  );
+}
+
 export function CompetitionDetailsScreen({ route }: DetailsScreenProps<'CompetitionDetails'>) {
-  const { colors, typography } = useAppTheme();
+  const { data, error, isLoading, refetch } = useGetCompetitionByIdQuery(route.params.id);
+  const { spacing } = useAppTheme();
+
   return (
     <ScreenContainer>
-      <Text style={[typography.body, { color: colors.text }]}>
-        Competition id: {route.params.id}
-      </Text>
+      {isLoading ? (
+        <LoadingSkeleton rows={4} />
+      ) : !data ? (
+        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+      ) : (
+        <FlatList
+          data={data.matches}
+          keyExtractor={(m) => m.id}
+          renderItem={({ item }) => <MatchRow match={item} />}
+          ListHeaderComponent={<Header data={data} />}
+          contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.lg }}
+        />
+      )}
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  match: { gap: 4 },
+  bold: { fontWeight: '600' },
+});

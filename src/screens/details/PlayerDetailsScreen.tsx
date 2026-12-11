@@ -1,15 +1,38 @@
-import { Text } from 'react-native';
+import { ScrollView } from 'react-native';
+import { DetailHeader } from '../../components/DetailHeader';
+import { InfoRow } from '../../components/InfoRow';
+import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
-import { useAppTheme } from '../../hooks/useAppTheme';
+import { ErrorState } from '../../components/StateMessage';
+import { useGetPlayerByIdQuery } from '../../features/cricket/cricketApi';
 import type { DetailsScreenProps } from '../../navigation/types';
+import { getErrorMessage } from '../../utils/errors';
 
-// Skeleton only. The details stage fetches the item by route.params.id
-// through RTK Query.
 export function PlayerDetailsScreen({ route }: DetailsScreenProps<'PlayerDetails'>) {
-  const { colors, typography } = useAppTheme();
+  const { data, error, isLoading, refetch } = useGetPlayerByIdQuery(route.params.id);
+
   return (
     <ScreenContainer>
-      <Text style={[typography.body, { color: colors.text }]}>Player id: {route.params.id}</Text>
+      {isLoading ? (
+        <LoadingSkeleton rows={4} />
+      ) : !data ? (
+        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+      ) : (
+        <ScrollView>
+          <DetailHeader
+            icon="user"
+            title={data.name}
+            subtitle={[data.role, data.country].filter(Boolean).join(' · ')}
+            imageUrl={data.imageUrl}
+          />
+          <InfoRow label="Country" value={data.country} />
+          <InfoRow label="Role" value={data.role} />
+          <InfoRow label="Batting style" value={data.battingStyle} />
+          <InfoRow label="Bowling style" value={data.bowlingStyle} />
+          <InfoRow label="Born" value={data.born} />
+          <InfoRow label="Place of birth" value={data.placeOfBirth} />
+        </ScrollView>
+      )}
     </ScreenContainer>
   );
 }

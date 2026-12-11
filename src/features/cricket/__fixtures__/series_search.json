@@ -1,0 +1,72 @@
+{
+  "data": [
+    {
+      "id": "fdf8dc24-c403-4623-be3b-a7de92fe13e6",
+      "name": "England Women tour of Sri Lanka, 2027",
+      "startDate": "2027-02-01",
+      "endDate": "Mar 08",
+      "odi": 3,
+      "t20": 3,
+      "test": 0,
+      "squads": 0,
+      "matches": 6
+    },
+    {
+      "id": "2e14093a-4d02-405d-9cd2-4b35b86fa472",
+      "name": "England Lions v Sri Lanka T20 Series, 2026",
+      "startDate": "2026-09-11",
+      "endDate": "Sep 13",
+      "odi": 0,
+      "t20": 2,
+      "test": 0,
+      "squads": 0,
+      "matches": 2
+    },
+    {
+      "id": "67e765d2-4c25-4959-a5f6-e5fb96f759a7",
+      "name": "Sri Lanka tour of New Zealand 2027",
+      "startDate": "2027-01-16",
+      "endDate": "Feb 16",
+      "odi": 3,
+      "t20": 3,
+      "test": 2,
+      "squads": 0,
+      "matches": 4
+    },
+    {
+      "id": "a67cb0af-300c-4449-8e80-e006301e5706",
+      "name": "Sri Lanka tour of Pakistan, 2026",
+      "startDate": "2026-10-09",
+      "endDate": "Nov 21",
+      "odi": 0,
+      "t20": 3,
+      "test": 2,
+      "squads": 0,
+      "matches": 6
+    },
+    {
+      "id": "c038a3ff-28ff-4a3d-b83c-9dfd436c1454",
+      "name": "India tour of Sri Lanka 2026",
+      "startDate": "2026-08-07",
+      "endDate": "Aug 27",
+      "odi": 0,
+      "t20": 0,
+      "test": 2,
+      "squads": 0,
+      "matches": 3
+    }
+  ],
+  "status": "success",
+  "info": {
+    "hitsToday": 10,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 5,
+    "offsetRows": 0,
+    "totalRows": 70,
+    "queryTime": 66.0363,
+    "s": 0,
+    "cache": 0
+  }
+}

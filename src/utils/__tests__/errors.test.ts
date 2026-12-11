@@ -4,6 +4,7 @@ describe('getErrorMessage', () => {
   it.each([
     [{ status: 'FETCH_ERROR', error: 'x' }, 'No internet connection.'],
     [{ status: 'TIMEOUT_ERROR', error: 'x' }, 'The server took too long. Please try again.'],
+    [{ status: 'CUSTOM_ERROR', error: 'Daily limit' }, 'Daily limit'],
     [{ status: 400, data: {} }, 'Invalid username or password.'],
     [{ status: 401, data: {} }, 'Invalid username or password.'],
     [{ status: 503, data: {} }, 'Server error. Please try later.'],
