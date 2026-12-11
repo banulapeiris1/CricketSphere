@@ -1,37 +1,38 @@
+import { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
-import { AppButton } from '../../components/AppButton';
+import { CategoryTabs } from '../../components/CategoryTabs';
 import { ScreenContainer } from '../../components/ScreenContainer';
+import type { CricketCategory, CricketItem } from '../../features/cricket/cricket.types';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { HomeScreenProps } from '../../navigation/types';
 import { useAppSelector } from '../../store/hooks';
+import { CategoryList } from './CategoryList';
 
-// Skeleton only. The cricket API stage adds category tabs and the card list.
+const DETAILS_ROUTE = {
+  team: 'TeamDetails',
+  player: 'PlayerDetails',
+  competition: 'CompetitionDetails',
+} as const;
+
 export function HomeScreen({ navigation }: HomeScreenProps) {
   const firstName = useAppSelector((s) => s.auth.user?.firstName);
+  const [category, setCategory] = useState<CricketCategory>('team');
   const { colors, spacing, typography } = useAppTheme();
+
+  const openItem = useCallback(
+    (item: CricketItem) => navigation.navigate(DETAILS_ROUTE[item.category], { id: item.id }),
+    [navigation],
+  );
 
   return (
     <ScreenContainer>
-      <Text style={[typography.h2, { color: colors.text, marginBottom: spacing.md }]}>
-        Hi, {firstName ?? 'there'}
-      </Text>
-      <View style={{ gap: spacing.sm }}>
-        <AppButton
-          title="Open a team"
-          variant="secondary"
-          onPress={() => navigation.navigate('TeamDetails', { id: 'sample-team' })}
-        />
-        <AppButton
-          title="Open a player"
-          variant="secondary"
-          onPress={() => navigation.navigate('PlayerDetails', { id: 'sample-player' })}
-        />
-        <AppButton
-          title="Open a competition"
-          variant="secondary"
-          onPress={() => navigation.navigate('CompetitionDetails', { id: 'sample-series' })}
-        />
+      <View style={{ gap: spacing.md, marginBottom: spacing.md }}>
+        <Text style={[typography.h2, { color: colors.text }]} accessibilityRole="header">
+          Hi, {firstName ?? 'there'}
+        </Text>
+        <CategoryTabs value={category} onChange={setCategory} />
       </View>
+      <CategoryList key={category} category={category} onOpen={openItem} />
     </ScreenContainer>
   );
 }
