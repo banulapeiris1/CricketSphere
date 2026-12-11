@@ -1,35 +1,54 @@
-import { Alert, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { AppButton } from '../../components/AppButton';
+import { Avatar } from '../../components/Avatar';
 import { ScreenContainer } from '../../components/ScreenContainer';
-import { clearSession } from '../../features/auth/authSlice';
+import { endSession } from '../../features/auth/session';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 
-// Skeleton only. The auth stage adds the avatar and clears SecureStore on logout.
 export function ProfileScreen() {
   const user = useAppSelector((s) => s.auth.user);
   const dispatch = useAppDispatch();
-  const { colors, spacing, typography } = useAppTheme();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const { colors, radius, spacing, typography } = useAppTheme();
+  const fullName = user ? `${user.firstName} ${user.lastName}`.trim() : 'CricketSphere user';
+
+  const logout = async () => {
+    setLoggingOut(true);
+    await endSession(dispatch); // RootNavigator then shows Login
+  };
 
   const confirmLogout = () =>
     Alert.alert('Log out?', 'Your favourites stay on this device.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Log out', style: 'destructive', onPress: () => dispatch(clearSession()) },
+      { text: 'Log out', style: 'destructive', onPress: () => void logout() },
     ]);
 
   return (
     <ScreenContainer>
-      <View style={{ gap: spacing.xs, marginBottom: spacing.lg }}>
-        <Text style={[typography.h2, { color: colors.text }]}>
-          {user ? `${user.firstName} ${user.lastName}` : 'Guest'}
-        </Text>
-        {user && (
-          <Text style={[typography.body, { color: colors.textMuted }]}>
-            @{user.username} · {user.email}
-          </Text>
-        )}
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg },
+        ]}
+      >
+        <Avatar uri={user?.image} label={`${fullName} profile picture`} />
+        <Text style={[typography.h2, { color: colors.text }]}>{fullName}</Text>
+        {user ? (
+          <>
+            <Text style={[typography.body, { color: colors.textMuted }]}>@{user.username}</Text>
+            <Text style={[typography.body, { color: colors.textMuted }]}>{user.email}</Text>
+          </>
+        ) : null}
       </View>
-      <AppButton title="Log out" variant="danger" onPress={confirmLogout} />
+      <View style={{ marginTop: spacing.lg }}>
+        <AppButton title="Log out" variant="danger" onPress={confirmLogout} loading={loggingOut} />
+      </View>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  card: { alignItems: 'center', gap: 6 },
+});
