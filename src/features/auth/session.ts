@@ -2,6 +2,7 @@ import { tokenStorage } from '../../services/storage/tokenStorage';
 import { userStorage } from '../../services/storage/userStorage';
 import type { AppDispatch } from '../../store';
 import { isNetworkError } from '../../utils/errors';
+import { cricketApi } from '../cricket/cricketApi';
 import { authApi } from './authApi';
 import type { AuthUser, LoginResponse } from './auth.types';
 import { clearSession, setSession } from './authSlice';
@@ -65,5 +66,6 @@ export async function restoreSession(dispatch: AppDispatch): Promise<void> {
 export async function endSession(dispatch: AppDispatch): Promise<void> {
   await Promise.allSettled([tokenStorage.clear(), userStorage.clear()]);
   dispatch(authApi.util.resetApiState());
+  dispatch(cricketApi.util.resetApiState());
   dispatch(clearSession());
 }

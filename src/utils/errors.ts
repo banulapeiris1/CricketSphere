@@ -13,6 +13,7 @@ export function getErrorMessage(error: unknown): string {
   if (!isFetchError(e)) return 'Something went wrong.';
 
   if (e.status === 'FETCH_ERROR') return 'No internet connection.';
+  if (e.status === 'CUSTOM_ERROR') return e.error;
   if (e.status === 'TIMEOUT_ERROR') return 'The server took too long. Please try again.';
   if (e.status === 400 || e.status === 401) return 'Invalid username or password.';
   if (typeof e.status === 'number' && e.status >= 500) return 'Server error. Please try later.';
