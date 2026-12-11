@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { CricketCard } from '../../components/CricketCard';
 import { DetailHeader } from '../../components/DetailHeader';
@@ -9,6 +9,8 @@ import { SectionTitle } from '../../components/SectionTitle';
 import { ErrorState } from '../../components/StateMessage';
 import type { CricketItem, TeamDetail } from '../../features/cricket/cricket.types';
 import { useGetTeamByIdQuery } from '../../features/cricket/cricketApi';
+import { teamToItem } from '../../features/cricket/mappers';
+import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
 import { getErrorMessage } from '../../utils/errors';
@@ -31,6 +33,7 @@ function Header({ data }: { data: TeamDetail }) {
 
 export function TeamDetailsScreen({ route, navigation }: DetailsScreenProps<'TeamDetails'>) {
   const { data, error, isLoading, refetch } = useGetTeamByIdQuery(route.params.id);
+  useFavouriteHeader(useMemo(() => (data ? teamToItem(data) : undefined), [data]));
   const { spacing } = useAppTheme();
 
   const openCompetition = useCallback(
@@ -48,7 +51,9 @@ export function TeamDetailsScreen({ route, navigation }: DetailsScreenProps<'Tea
         <FlatList
           data={data.competitions}
           keyExtractor={(c) => c.id}
-          renderItem={({ item }) => <CricketCard item={item} onPress={openCompetition} />}
+          renderItem={({ item }) => (
+            <CricketCard item={item} onPress={openCompetition} showFavourite />
+          )}
           ListHeaderComponent={<Header data={data} />}
           contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.lg }}
         />

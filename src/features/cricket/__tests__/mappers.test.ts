@@ -20,6 +20,9 @@ import {
   mapSeries,
   mapSeriesInfo,
   toListPage,
+  playerToItem,
+  competitionToItem,
+  teamToItem,
 } from '../mappers';
 
 describe('cricket mappers (real API fixtures)', () => {
@@ -79,5 +82,27 @@ describe('cricket mappers (real API fixtures)', () => {
     const page = toListPage({ status: 'success', data: null } as CricApiResponse<null>, mapPlayer);
     expect(page).toEqual({ items: [], totalRows: 0 });
     expect(describeFormats({ test: 0, odi: 0, t20: 0 })).toBe('Format to be confirmed');
+  });
+});
+
+describe('details to favourite snapshot', () => {
+  it('builds a card snapshot from each details model', () => {
+    const player = mapPlayerDetail(playerInfo as CricApiResponse<RawPlayerDetail>);
+    expect(playerToItem(player)).toMatchObject({
+      category: 'player',
+      title: 'Virat Kohli',
+      subtitle: 'Batsman · India',
+    });
+
+    const competition = mapSeriesInfo(seriesInfo as CricApiResponse<RawSeriesInfo>);
+    expect(competitionToItem(competition).subtitle).toBe('ODI · 57 matches · 2 Oct 2027 – Nov 21');
+
+    expect(teamToItem({ id: 'lk', name: 'Sri Lanka', competitions: [] })).toEqual({
+      id: 'lk',
+      category: 'team',
+      title: 'Sri Lanka',
+      subtitle: 'Country code LK',
+      imageUrl: undefined,
+    });
   });
 });

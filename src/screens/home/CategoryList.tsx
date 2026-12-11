@@ -42,7 +42,7 @@ export function CategoryList({ category, onOpen }: Props) {
   const items = data?.pages.flatMap((p) => p.items) ?? [];
 
   const renderItem = useCallback(
-    ({ item }: { item: CricketItem }) => <CricketCard item={item} onPress={onOpen} />,
+    ({ item }: { item: CricketItem }) => <CricketCard item={item} onPress={onOpen} showFavourite />,
     [onOpen],
   );
   const loadMore = () => {

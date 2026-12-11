@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { ScrollView } from 'react-native';
 import { DetailHeader } from '../../components/DetailHeader';
 import { InfoRow } from '../../components/InfoRow';
@@ -5,11 +6,14 @@ import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
 import { ErrorState } from '../../components/StateMessage';
 import { useGetPlayerByIdQuery } from '../../features/cricket/cricketApi';
+import { playerToItem } from '../../features/cricket/mappers';
+import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import type { DetailsScreenProps } from '../../navigation/types';
 import { getErrorMessage } from '../../utils/errors';
 
 export function PlayerDetailsScreen({ route }: DetailsScreenProps<'PlayerDetails'>) {
   const { data, error, isLoading, refetch } = useGetPlayerByIdQuery(route.params.id);
+  useFavouriteHeader(useMemo(() => (data ? playerToItem(data) : undefined), [data]));
 
   return (
     <ScreenContainer>
