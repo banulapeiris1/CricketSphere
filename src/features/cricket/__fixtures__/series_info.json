@@ -1,0 +1,114 @@
+{
+  "data": {
+    "info": {
+      "id": "b484bdb4-19f1-4d1e-86f9-10cb404b3a90",
+      "name": "ICC Men's Cricket World Cup 2027",
+      "startdate": "2027-10-02",
+      "enddate": "Nov 21",
+      "odi": 57,
+      "t20": 0,
+      "test": 0,
+      "squads": 0,
+      "matches": 57
+    },
+    "matchList": [
+      {
+        "id": "eb1f70fd-3e19-4fb0-9f57-015512b72328",
+        "name": "England vs Bangladesh, 3rd Match, Group B, ICC Mens Cricket World Cup 2027",
+        "matchType": "odi",
+        "status": "Match starts at Oct 08, 10:30 GMT",
+        "venue": "Namibia Cricket Ground,  Windhoek",
+        "date": "2027-10-08",
+        "dateTimeGMT": "2027-10-08T10:30:00",
+        "teams": [
+          "England",
+          "Bangladesh"
+        ],
+        "teamInfo": [
+          {
+            "name": "Bangladesh",
+            "shortname": "BAN",
+            "img": "https://g.cricapi.com/iapi/9-637877074109248302.webp?w=48"
+          },
+          {
+            "name": "England",
+            "shortname": "ENG",
+            "img": "https://g.cricapi.com/iapi/23-637877072894080569.webp?w=48"
+          }
+        ],
+        "fantasyEnabled": false,
+        "bbbEnabled": false,
+        "hasSquad": false,
+        "matchStarted": false,
+        "matchEnded": false
+      },
+      {
+        "id": "de9d6217-6997-4ef0-ba51-0bdfa35b0855",
+        "name": "B2 (rsa) vs B1 (nz), 49th Match, Super Seven, ICC Mens Cricket World Cup 2027",
+        "matchType": "odi",
+        "status": "Match starts at Nov 12, 10:30 GMT",
+        "venue": "Newlands, Cape Town",
+        "date": "2027-11-12",
+        "dateTimeGMT": "2027-11-12T10:30:00",
+        "teams": [
+          "B2 (rsa)",
+          "B1 (nz)"
+        ],
+        "teamInfo": [
+          {
+            "name": "B1 (nz)",
+            "img": "https://h.cricapi.com/img/icon512.png"
+          },
+          {
+            "name": "B2 (rsa)",
+            "img": "https://h.cricapi.com/img/icon512.png"
+          }
+        ],
+        "fantasyEnabled": false,
+        "bbbEnabled": false,
+        "hasSquad": false,
+        "matchStarted": false,
+        "matchEnded": false
+      },
+      {
+        "id": "f531ba2f-42c6-4e48-93b8-0c84f483fb10",
+        "name": "B1 (nz) vs B3 (sl), 35th Match, Super Seven, ICC Mens Cricket World Cup 2027",
+        "matchType": "odi",
+        "status": "Match starts at Oct 29, 08:00 GMT",
+        "venue": "Buffalo Park, East London",
+        "date": "2027-10-29",
+        "dateTimeGMT": "2027-10-29T08:00:00",
+        "teams": [
+          "B1 (nz)",
+          "B3 (sl)"
+        ],
+        "teamInfo": [
+          {
+            "name": "B1 (nz)",
+            "img": "https://h.cricapi.com/img/icon512.png"
+          },
+          {
+            "name": "B3 (sl)",
+            "img": "https://h.cricapi.com/img/icon512.png"
+          }
+        ],
+        "fantasyEnabled": false,
+        "bbbEnabled": false,
+        "hasSquad": false,
+        "matchStarted": false,
+        "matchEnded": false
+      }
+    ]
+  },
+  "status": "success",
+  "info": {
+    "hitsToday": 6,
+    "hitsUsed": 1,
+    "hitsLimit": 100,
+    "credits": 0,
+    "server": 12,
+    "queryTime": 45.8395,
+    "s": 0,
+    "cache": 0
+  }
+}
