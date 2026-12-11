@@ -45,7 +45,8 @@ export function AppTextInput({ label, icon, error, password, ...inputProps }: Pr
             onPress={() => setHidden((h) => !h)}
             accessibilityRole="button"
             accessibilityLabel={hidden ? 'Show password' : 'Hide password'}
-            hitSlop={12}
+            // 18 pt icon + 15 pt on each side = 48 dp touch target.
+            hitSlop={15}
           >
             <Feather name={hidden ? 'eye' : 'eye-off'} size={18} color={colors.textMuted} />
           </Pressable>

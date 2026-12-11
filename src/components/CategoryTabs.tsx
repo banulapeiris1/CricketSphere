@@ -31,13 +31,12 @@ export function CategoryTabs({ value, onChange }: Props) {
             style={[
               styles.tab,
               {
-                minHeight: touch.min - 8,
+                minHeight: touch.min,
                 borderRadius: radius.pill,
                 paddingHorizontal: spacing.sm,
                 backgroundColor: selected ? colors.primary : 'transparent',
               },
             ]}
-            hitSlop={4}
           >
             <Text
               style={[
