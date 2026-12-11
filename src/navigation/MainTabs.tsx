@@ -1,8 +1,10 @@
 import Feather from '@expo/vector-icons/Feather';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { ComponentProps } from 'react';
+import { selectFavouriteCount } from '../features/favourites/selectors';
 import { useAppTheme } from '../hooks/useAppTheme';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
+import { useAppSelector } from '../store/hooks';
 import { FavouritesStack } from './FavouritesStack';
 import { HomeStack } from './HomeStack';
 import type { MainTabParamList } from './types';
@@ -19,6 +21,7 @@ function TabIcon({ name, color, size }: IconProps & { name: FeatherName }) {
 
 export function MainTabs() {
   const { colors, touch } = useAppTheme();
+  const favouriteCount = useAppSelector(selectFavouriteCount);
   return (
     <Tab.Navigator
       screenOptions={{
@@ -44,6 +47,7 @@ export function MainTabs() {
         options={{
           title: 'Favourites',
           headerShown: false,
+          tabBarBadge: favouriteCount > 0 ? favouriteCount : undefined,
           tabBarIcon: ({ color, size }: IconProps) => (
             <TabIcon name="heart" color={color} size={size} />
           ),
