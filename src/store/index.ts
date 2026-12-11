@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { authApi } from '../features/auth/authApi';
 import { cricketApi } from '../features/cricket/cricketApi';
+import { startFavouritesListener } from '../features/favourites/favouritesListener';
 import { listenerMiddleware } from './listenerMiddleware';
 import { rootReducer } from './rootReducer';
 
@@ -11,6 +12,8 @@ export const store = configureStore({
       .prepend(listenerMiddleware.middleware)
       .concat(authApi.middleware, cricketApi.middleware),
 });
+
+startFavouritesListener(listenerMiddleware);
 
 export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;
