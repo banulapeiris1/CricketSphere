@@ -2,6 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { restoreSession } from '../features/auth/session';
+import { loadFavourites } from '../features/favourites/favouritesListener';
 import { useAppDispatch } from '../store/hooks';
 import { palette, spacing, typography } from '../theme';
 
@@ -9,8 +10,9 @@ export function SplashScreen() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    // Sets auth.status, which makes RootNavigator leave this screen.
-    void restoreSession(dispatch);
+    // Favourites first (a fast local read), then the session: setting
+    // auth.status makes RootNavigator leave this screen.
+    void loadFavourites(dispatch).then(() => restoreSession(dispatch));
   }, [dispatch]);
 
   return (

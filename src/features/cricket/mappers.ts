@@ -10,6 +10,7 @@ import type {
   RawPlayerDetail,
   RawSeries,
   RawSeriesInfo,
+  TeamDetail,
 } from './cricket.types';
 
 // The API returns this generic icon when it has no real photo of a player.
@@ -99,3 +100,27 @@ export function mapSeriesInfo(response: CricApiResponse<RawSeriesInfo>): Competi
     })),
   };
 }
+
+// Details -> card snapshot, used when a details screen saves a favourite.
+export const playerToItem = (p: PlayerDetail): CricketItem => ({
+  id: p.id,
+  category: 'player',
+  title: p.name,
+  subtitle: [p.role, p.country].filter(Boolean).join(' · ') || 'Country not listed',
+  imageUrl: p.imageUrl,
+});
+
+export const competitionToItem = (c: CompetitionDetail): CricketItem => ({
+  id: c.id,
+  category: 'competition',
+  title: c.name,
+  subtitle: [c.formats, plural(c.matchCount, 'match'), c.dates].filter(Boolean).join(' · '),
+});
+
+export const teamToItem = (t: TeamDetail): CricketItem => ({
+  id: t.id,
+  category: 'team',
+  title: t.name,
+  subtitle: `Country code ${t.id.toUpperCase()}`,
+  imageUrl: t.flagUrl,
+});

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { DetailHeader } from '../../components/DetailHeader';
 import { InfoRow } from '../../components/InfoRow';
@@ -7,6 +8,8 @@ import { SectionTitle } from '../../components/SectionTitle';
 import { ErrorState } from '../../components/StateMessage';
 import type { CompetitionDetail, MatchSummary } from '../../features/cricket/cricket.types';
 import { useGetCompetitionByIdQuery } from '../../features/cricket/cricketApi';
+import { competitionToItem } from '../../features/cricket/mappers';
+import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
 import { getErrorMessage } from '../../utils/errors';
@@ -43,6 +46,7 @@ function MatchRow({ match }: { match: MatchSummary }) {
 
 export function CompetitionDetailsScreen({ route }: DetailsScreenProps<'CompetitionDetails'>) {
   const { data, error, isLoading, refetch } = useGetCompetitionByIdQuery(route.params.id);
+  useFavouriteHeader(useMemo(() => (data ? competitionToItem(data) : undefined), [data]));
   const { spacing } = useAppTheme();
 
   return (
