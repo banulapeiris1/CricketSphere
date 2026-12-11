@@ -2,17 +2,17 @@ import { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { DetailHeader } from '../../components/DetailHeader';
 import { InfoRow } from '../../components/InfoRow';
+import { LastUpdated } from '../../components/LastUpdated';
 import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
 import { SectionTitle } from '../../components/SectionTitle';
-import { ErrorState } from '../../components/StateMessage';
+import { UnavailableState } from '../../components/UnavailableState';
 import type { CompetitionDetail, MatchSummary } from '../../features/cricket/cricket.types';
 import { useGetCompetitionByIdQuery } from '../../features/cricket/cricketApi';
 import { competitionToItem } from '../../features/cricket/mappers';
 import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import type { DetailsScreenProps } from '../../navigation/types';
-import { getErrorMessage } from '../../utils/errors';
 
 function Header({ data }: { data: CompetitionDetail }) {
   return (
@@ -21,6 +21,7 @@ function Header({ data }: { data: CompetitionDetail }) {
       <InfoRow label="Dates" value={data.dates} />
       <InfoRow label="Formats" value={data.formats} />
       <InfoRow label="Matches" value={data.matchCount} />
+      <LastUpdated cache={data.cache} />
       {data.matches.length > 0 ? <SectionTitle>Fixtures and results</SectionTitle> : null}
     </View>
   );
@@ -54,7 +55,11 @@ export function CompetitionDetailsScreen({ route }: DetailsScreenProps<'Competit
       {isLoading ? (
         <LoadingSkeleton rows={4} />
       ) : !data ? (
-        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+        <UnavailableState
+          error={error}
+          onRetry={() => void refetch()}
+          offlineMessage="Not available offline yet. Open it once while online to save it."
+        />
       ) : (
         <FlatList
           data={data.matches}

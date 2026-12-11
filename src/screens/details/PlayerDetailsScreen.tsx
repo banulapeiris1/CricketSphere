@@ -2,14 +2,14 @@ import { useMemo } from 'react';
 import { ScrollView } from 'react-native';
 import { DetailHeader } from '../../components/DetailHeader';
 import { InfoRow } from '../../components/InfoRow';
+import { LastUpdated } from '../../components/LastUpdated';
 import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import { ScreenContainer } from '../../components/ScreenContainer';
-import { ErrorState } from '../../components/StateMessage';
+import { UnavailableState } from '../../components/UnavailableState';
 import { useGetPlayerByIdQuery } from '../../features/cricket/cricketApi';
 import { playerToItem } from '../../features/cricket/mappers';
 import { useFavouriteHeader } from '../../hooks/useFavouriteHeader';
 import type { DetailsScreenProps } from '../../navigation/types';
-import { getErrorMessage } from '../../utils/errors';
 
 export function PlayerDetailsScreen({ route }: DetailsScreenProps<'PlayerDetails'>) {
   const { data, error, isLoading, refetch } = useGetPlayerByIdQuery(route.params.id);
@@ -20,7 +20,11 @@ export function PlayerDetailsScreen({ route }: DetailsScreenProps<'PlayerDetails
       {isLoading ? (
         <LoadingSkeleton rows={4} />
       ) : !data ? (
-        <ErrorState message={getErrorMessage(error)} onRetry={() => void refetch()} />
+        <UnavailableState
+          error={error}
+          onRetry={() => void refetch()}
+          offlineMessage="Not available offline yet. Open it once while online to save it."
+        />
       ) : (
         <ScrollView>
           <DetailHeader
@@ -35,6 +39,7 @@ export function PlayerDetailsScreen({ route }: DetailsScreenProps<'PlayerDetails
           <InfoRow label="Bowling style" value={data.bowlingStyle} />
           <InfoRow label="Born" value={data.born} />
           <InfoRow label="Place of birth" value={data.placeOfBirth} />
+          <LastUpdated cache={data.cache} />
         </ScrollView>
       )}
     </ScreenContainer>

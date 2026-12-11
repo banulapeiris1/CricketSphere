@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useAppTheme } from '../hooks/useAppTheme';
+import { OfflineBanner } from './OfflineBanner';
 
 type Props = {
   children: ReactNode;
@@ -16,6 +17,7 @@ export function ScreenContainer({ children, edges = ['left', 'right'] }: Props) 
       edges={edges}
       style={[styles.root, { backgroundColor: colors.background, padding: spacing.md }]}
     >
+      <OfflineBanner />
       {children}
     </SafeAreaView>
   );
